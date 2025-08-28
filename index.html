@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 AI Marketing Lab - Taller de Innovación</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-light: #e8e8e8;
+            --text-dark: #2d3748;
+            --neon-blue: #00d4ff;
+            --neon-pink: #ff0080;
+            --neon-green: #00ff88;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle, var(--neon-blue) 1px, transparent 1px),
+                radial-gradient(circle, var(--neon-pink) 1px, transparent 1px);
+            background-size: 50px 50px, 100px 100px;
+            background-position: 0 0, 25px 25px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50px, -50px) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.2); }
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--neon-blue), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* Workshop sections */
+        .workshop-section {
+            margin: 60px 0;
+            padding: 40px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workshop-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary-gradient);
+            border-radius: 2px;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .activity-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.2);
+        }
+
+        .activity-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 60px;
+            height: 60px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .activity-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--neon-blue);
+        }
+
+        .activity-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .ai-models {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .ai-model {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .ai-model:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Company selector */
+        .company-selector {
+            margin: 40px 0;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--glass-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .companies-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .companies-grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .companies-grid::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 4px;
+        }
+
+        .company-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .company-card:hover {
+            border-color: var(--neon-green);
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .company-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--neon-green);
+            margin-bottom: 5px;
+        }
+
+        .company-type {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .company-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-consolidado {
+            background: var(--success-gradient);
+            color: white;
+        }
+
+        .status-emergente {
+            background: var(--warning-gradient);
+            color: white;
+        }
+
+        .status-antiguo {
+            background: var(--secondary-gradient);
+            color: white;
+        }
+
+        /* Prompt generator */
+        .prompt-generator {
+            background: var(--dark-bg);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid var(--neon-pink);
+            margin: 30px 0;
+        }
+
+        .prompt-output {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid var(--neon-blue);
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .btn {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Final campaign section */
+        .campaign-section {
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(0, 212, 255, 0.1));
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 60px 0;
+            border: 2px solid rgba(255, 0, 128, 0.3);
+        }
+
+        .campaign-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+
+        .campaign-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .campaign-step {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--neon-blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .companies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--neon-blue);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 AI MARKETING LAB</h1>
+            <p>Taller de Innovación y Emprendimiento con Inteligencia Artificial</p>
+            <p style="font-size: 1.2rem; color: var(--neon-green); font-weight: 600;">¡Conviértete en el líder de la agencia de marketing del futuro!</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">40</div>
+                    <div class="stat-label">Familias Empresariales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20</div>
+                    <div class="stat-label">Tipos de Negocios</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Modelos de IA</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Posibilidades</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Workshop Activities -->
+        <section class="workshop-section">
+            <h2 class="section-title">🎯 Misiones del Taller</h2>
+            <p style="font-size: 1.3rem; opacity: 0.9; margin-bottom: 20px;">Como líderes de esta agencia de marketing, tendrán 5 misiones estratégicas que completar:</p>
+            
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-number">1</div>
+                    <div class="activity-title">🤖 Escoge tu IA</div>
+                    <div class="activity-description">Selecciona el modelo de inteligencia artificial que mejor se adapte a tu estrategia</div>
+                    <div class="ai-models">
+                        <span class="ai-model">Claude</span>
+                        <span class="ai-model">ChatGPT</span>
+                        <span class="ai-model">Gemini</span>
+                        <span class="ai-model">DeepSeek</span>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-number">2</div>
+                    <div class="activity-title">📈 Estrategias Generales</div>
+                    <div class="activity-description">Crea prompts para desarrollar estrategias diferenciadas para empresas consolidadas y emergentes según su actividad económica</div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-number">3</div>
+                    <div class="activity-title">💡 Análisis de Productos</div>
+                    <div class="activity-description">Desarrolla una tabla comparativa de productos existentes vs. nuevas propuestas innovadoras</div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-number">4</div>
+                    <div class="activity-title">🤝 Alianzas Estratégicas</div>
+                    <div class="activity-description">Identifica oportunidades de colaboración entre empresas y los beneficios mutuos</div>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-number">5</div>
+                    <div class="activity-title">🎨 Campaña Final</div>
+                    <div class="activity-description">Crea piezas gráficas y videos promocionales usando IA para la empresa seleccionada</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Database -->
+        <section class="workshop-section">
+            <h2 class="section-title">🏢 Base de Datos Empresarial</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Explora las 40 familias empresariales con las que trabajarás:</p>
+            
+            <div class="company-selector">
+                <div class="companies-grid" id="companiesGrid">
+                    <!-- Las empresas se cargarán aquí -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Prompt Generator -->
+        <section class="workshop-section">
+            <h2 class="section-title">⚡ Generador de Prompts Inteligentes</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">Selecciona una empresa y genera prompts personalizados para cada actividad:</p>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Selecciona una empresa:</label>
+                <select id="selectedCompany" style="width: 100%; padding: 15px; border-radius: 10px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.2); color: var(--text-light); font-size: 1rem;">
+                    <option value="">Elige una empresa...</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Modelo de IA:</label>
+                <select id="aiModel" style="width: 100%; padding: 15px; border-radius: 10px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.2); color: var(--text-light); font-size: 1rem;">
+                    <option value="claude">Claude (Anthropic)</option>
+                    <option value="chatgpt">ChatGPT (OpenAI)</option>
+                    <option value="gemini">Gemini (Google)</option>
+                    <option value="deepseek">DeepSeek</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Tipo de Prompt:</label>
+                <select id="promptType" style="width: 100%; padding: 15px; border-radius: 10px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.2); color: var(--text-light); font-size: 1rem;">
+                    <option value="strategy">Estrategias Generales</option>
+                    <option value="products">Análisis de Productos</option>
+                    <option value="alliances">Alianzas Estratégicas</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="generatePrompt()">
+                <span id="generateBtnText">🎯 Generar Prompt Personalizado</span>
+                <span id="generateLoader" class="loading hidden"></span>
+            </button>
+
+            <div class="prompt-generator">
+                <h3 style="color: var(--neon-pink); margin-bottom: 20px;">📝 Tu Prompt Personalizado:</h3>
+                <div class="prompt-output" id="promptOutput">
+                    Selecciona una empresa y tipo de prompt para generar tu estrategia personalizada...
+                </div>
+                <button class="btn" onclick="copyPrompt()" style="margin-top: 15px; background: var(--success-gradient);">
+                    📋 Copiar Prompt
+                </button>
+            </div>
+        </section>
+
+        <!-- Final Campaign Section -->
+        <section class="campaign-section">
+            <h2 class="campaign-title">🎬 CAMPAÑA DE MARKETING FINAL</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 40px;">Una vez completadas las 4 actividades principales, es hora de crear la campaña que conquistará el mercado:</p>
+            
+            <div class="campaign-steps">
+                <div class="campaign-step">
+                    <div class="step-icon">🎨</div>
+                    <div class="step-title">Piezas Gráficas con IA</div>
+                    <div>Diseña elementos visuales impactantes para promocionar el producto seleccionado usando herramientas de IA como DALL-E, Midjourney o Stable Diffusion</div>
+                </div>
+                
+                <div class="campaign-step">
+                    <div class="step-icon">🎥</div>
+                    <div class="step-title">Video Promocional</div>
+                    <div>Crea un video dinámico para redes sociales utilizando IA para guiones, voces y efectos visuales</div>
+                </div>
+                
+                <div class="campaign-step">
+                    <div class="step-icon">📱</div>
+                    <div class="step-title">Estrategia Digital</div>
+                    <div>Desarrolla la estrategia de distribución en redes sociales y plataformas digitales</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructions Section -->
+        <section class="workshop-section">
+            <h2 class="section-title">📚 Guía de Trabajo</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                <div class="activity-card">
+                    <h3 style="color: var(--neon-green); margin-bottom: 20px;">🚀 Para Comenzar</h3>
+                    <ol style="padding-left: 20px; line-height: 1.8;">
+                        <li>Forma equipos de 4-5 personas</li>
+                        <li>Explora la base de datos de 40 empresas</li>
+                        <li>Selecciona una empresa que les resulte interesante</li>
+                        <li>Elige el modelo de IA que utilizarán</li>
+                    </ol>
+                </div>
+                
+                <div class="activity-card">
+                    <h3 style="color: var(--neon-blue); margin-bottom: 20px;">⚡ Desarrollo</h3>
+                    <ol style="padding-left: 20px; line-height: 1.8;">
+                        <li>Completa las 4 actividades principales</li>
+                        <li>Documenta todos los prompts utilizados</li>
+                        <li>Guarda las respuestas de la IA</li>
+                        <li>Prepara la presentación de resultados</li>
+                    </ol>
+                </div>
+                
+                <div class="activity-card">
+                    <h3 style="color: var(--neon-pink); margin-bottom: 20px;">🎯 Entrega Final</h3>
+                    <ol style="padding-left: 20px; line-height: 1.8;">
+                        <li>Campaña completa con piezas gráficas</li>
+                        <li>Video promocional de 60-90 segundos</li>
+                        <li>Presentación de 10 minutos por equipo</li>
+                        <li>Documento con todos los prompts usados</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 60px 0; opacity: 0.7;">
+            <p style="font-size: 1.1rem;">💡 <strong>Recuerda:</strong> La creatividad no tiene límites cuando se combina con la inteligencia artificial</p>
+            <p style="margin-top: 10px;">🚀 ¡Que comience la revolución del marketing!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Base de datos de empresas
+        const empresas = [
+            {familia: "Familia Gómez", nombre: "MegaMarket La Oferta Feliz", tipo: "Supermercado", estado: "Consolidado", empleados: 12, ingresos: 18420000},
+            {familia: "Familia Martínez", nombre: "Helados El Paraíso Polar", tipo: "Heladería", estado: "Emergente", empleados: 3, ingresos: 7850000},
+            {familia: "Familia López", nombre: "Mecánica Precisión Total", tipo: "Taller mecánico", estado: "Antiguo", empleados: 6, ingresos: 15670000},
+            {familia: "Familia Hernández", nombre: "Libros La Ventana Mágica", tipo: "Librería", estado: "Consolidado", empleados: 4, ingresos: 9350000},
+            {familia: "Familia Díaz", nombre: "Jardines Flor del Alba", tipo: "Floristería", estado: "Emergente", empleados: 2, ingresos: 6420000},
+            {familia: "Familia Rodríguez", nombre: "Farmacia Bienestar Familiar", tipo: "Farmacia", estado: "Consolidado", empleados: 8, ingresos: 22150000},
+            {familia: "Familia González", nombre: "Artesanías Raíces Ancestrales", tipo: "Venta de artesanías", estado: "Emergente", empleados: 3, ingresos: 5830000},
+            {familia: "Familia Pérez", nombre: "Sabores de la Abuela", tipo: "Restaurante", estado: "Antiguo", empleados: 12, ingresos: 19840000},
+            {familia: "Familia Sánchez", nombre: "Mascotas Peludos Felices", tipo: "Tienda de mascotas", estado: "Consolidado", empleados: 6, ingresos: 11250000},
+            {familia: "Familia Ramírez", nombre: "TecnoMundo Futurista", tipo: "Electrónica", estado: "Emergente", empleados: 4, ingresos: 13890000},
+            {familia: "Familia Torres", nombre: "Pan Delicia Dorada", tipo: "Panadería", estado: "Consolidado", empleados: 8, ingresos: 14620000},
+            {familia: "Familia Flores", nombre: "Ferretería El Tornillo Feliz", tipo: "Ferretería", estado: "Antiguo", empleados: 10, ingresos: 16780000},
+            {familia: "Familia Vargas", nombre: "Aroma Café Encantado", tipo: "Cafetería", estado: "Emergente", empleados: 5, ingresos: 8940000},
+            {familia: "Familia Rojas", nombre: "Estilo & Elegancia", tipo: "Peluquería", estado: "Consolidado", empleados: 7, ingresos: 12350000},
+            {familia: "Familia Castro", nombre: "Vivero Naturaleza Viva", tipo: "Vivero", estado: "Emergente", empleados: 4, ingresos: 7290000},
+            {familia: "Familia Romero", nombre: "Zapatos Caminos de Éxito", tipo: "Zapatería", estado: "Consolidado", empleados: 6, ingresos: 13450000},
+            {familia: "Familia Álvarez", nombre: "Juguetes Fantasía Creativa", tipo: "Juguetería", estado: "Emergente", empleados: 3, ingresos: 9180000},
+            {familia: "Familia Mendoza", nombre: "Óptica Visión Clara", tipo: "Óptica", estado: "Consolidado", empleados: 5, ingresos: 15920000},
+            {familia: "Familia Guerrero", nombre: "Muebles Hogar Eterno", tipo: "Mueblería", estado: "Antiguo", empleados: 15, ingresos: 28470000},
+            {familia: "Familia Ortiz", nombre: "Moda Joven Urbana", tipo: "Tienda de ropa", estado: "Emergente", empleados: 4, ingresos: 10680000},
+            {familia: "Familia Silva", nombre: "Helados Sonrisa Polar", tipo: "Heladería", estado: "Consolidado", empleados: 6, ingresos: 11840000},
+            {familia: "Familia Morales", nombre: "Farmacia Salud Integral", tipo: "Farmacia", estado: "Antiguo", empleados: 12, ingresos: 24680000},
+            {familia: "Familia Delgado", nombre: "Sazones del Mundo", tipo: "Restaurante", estado: "Consolidado", empleados: 18, ingresos: 26390000},
+            {familia: "Familia Cruz", nombre: "Panadería Tradición Centenaria", tipo: "Panadería", estado: "Antiguo", empleados: 14, ingresos: 18920000},
+            {familia: "Familia Reyes", nombre: "Artesanías Culturales", tipo: "Venta de artesanías", estado: "Consolidado", empleados: 7, ingresos: 9470000},
+            {familia: "Familia Navarro", nombre: "Taller Confianza Mecánica", tipo: "Taller mecánico", estado: "Emergente", empleados: 4, ingresos: 12650000},
+            {familia: "Familia Jiménez", nombre: "Libros Puertas al Saber", tipo: "Librería", estado: "Consolidado", empleados: 5, ingresos: 10290000},
+            {familia: "Familia Molina", nombre: "Flores Jardín Celestial", tipo: "Floristería", estado: "Emergente", empleados: 3, ingresos: 6890000},
+            {familia: "Familia Vega", nombre: "Mascotas Compañeros Fieles", tipo: "Tienda de mascotas", estado: "Consolidado", empleados: 8, ingresos: 13720000},
+            {familia: "Familia Campos", nombre: "Café Aroma del Campo", tipo: "Cafetería", estado: "Consolidado", empleados: 7, ingresos: 11560000},
+            {familia: "Familia Santos", nombre: "Ferretería Herramientas Maestras", tipo: "Ferretería", estado: "Consolidado", empleados: 11, ingresos: 19380000},
+            {familia: "Familia Medina", nombre: "Zapatos Jóvenes Estilo", tipo: "Zapatería", estado: "Emergente", empleados: 3, ingresos: 8750000},
+            {familia: "Familia Cabrera", nombre: "Juguetes Imaginación Infinita", tipo: "Juguetería", estado: "Consolidado", empleados: 6, ingresos: 14280000},
+            {familia: "Familia Valdez", nombre: "Óptica Vista Perfecta", tipo: "Óptica", estado: "Antiguo", empleados: 9, ingresos: 17640000},
+            {familia: "Familia Peña", nombre: "Muebles Hogar Confort", tipo: "Mueblería", estado: "Consolidado", empleados: 13, ingresos: 21950000},
+            {familia: "Familia Ríos", nombre: "Moda Urbana Express", tipo: "Tienda de ropa", estado: "Emergente", empleados: 5, ingresos: 9820000},
+            {familia: "Familia Aguilar", nombre: "Supermercado Economía Familiar", tipo: "Supermercado", estado: "Antiguo", empleados: 20, ingresos: 32450000},
+            {familia: "Familia Castillo", nombre: "Helados Sueños Fríos", tipo: "Heladería", estado: "Consolidado", empleados: 4, ingresos: 9680000},
+            {familia: "Familia Rivera", nombre: "Panadería Esquina Caliente", tipo: "Panadería", estado: "Consolidado", empleados: 9, ingresos: 16340000},
+            {familia: "Familia Fuentes", nombre: "Vivero Renacer Natural", tipo: "Vivero", estado: "Emergente", empleados: 6, ingresos: 8420000}
+        ];
+
+        // Cargar empresas en la grid
+        function loadCompanies() {
+            const grid = document.getElementById('companiesGrid');
+            const select = document.getElementById('selectedCompany');
+            
+            empresas.forEach((empresa, index) => {
+                // Crear card para la grid
+                const card = document.createElement('div');
+                card.className = 'company-card';
+                card.onclick = () => selectCompany(index);
+                
+                const statusClass = `status-${empresa.estado.toLowerCase()}`;
+                
+                card.innerHTML = `
+                    <div class="company-name">${empresa.nombre}</div>
+                    <div class="company-type">${empresa.tipo} | ${empresa.familia}</div>
+                    <div class="company-status ${statusClass}">${empresa.estado}</div>
+                    <div style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">
+                        ${empresa.empleados} empleados | ${empresa.ingresos.toLocaleString()} COP/mes
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+                
+                // Agregar opción al select
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${empresa.nombre} (${empresa.tipo})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Seleccionar empresa
+        function selectCompany(index) {
+            document.getElementById('selectedCompany').value = index;
+            // Scroll al generador de prompts
+            document.querySelector('.prompt-generator').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // Generar prompt personalizado
+        function generatePrompt() {
+            const companyIndex = document.getElementById('selectedCompany').value;
+            const aiModel = document.getElementById('aiModel').value;
+            const promptType = document.getElementById('promptType').value;
+            
+            if (!companyIndex) {
+                alert('Por favor selecciona una empresa primero');
+                return;
+            }
+            
+            const empresa = empresas[companyIndex];
+            const output = document.getElementById('promptOutput');
+            const btnText = document.getElementById('generateBtnText');
+            const loader = document.getElementById('generateLoader');
+            
+            // Mostrar loading
+            btnText.classList.add('hidden');
+            loader.classList.remove('hidden');
+            
+            // Simular generación (en la vida real haría la llamada a la IA)
+            setTimeout(() => {
+                let prompt = generatePromptContent(empresa, aiModel, promptType);
+                
+                output.textContent = prompt;
+                output.classList.add('fade-in');
+                
+                // Ocultar loading
+                btnText.classList.remove('hidden');
+                loader.classList.add('hidden');
+            }, 1500);
+        }
+
+        // Generar contenido del prompt
+        function generatePromptContent(empresa, aiModel, promptType) {
+            const modelPrefix = getModelPrefix(aiModel);
+            
+            switch(promptType) {
+                case 'strategy':
+                    return `${modelPrefix}
+
+ANÁLISIS ESTRATÉGICO PARA ${empresa.nombre.toUpperCase()}
+
+Empresa: ${empresa.nombre}
+Sector: ${empresa.tipo}
+Estado: ${empresa.estado}
+Empleados: ${empresa.empleados}
+Ingresos mensuales: ${empresa.ingresos.toLocaleString()} COP
+
+SOLICITUD:
+Como experto en estrategia empresarial y marketing, necesito que desarrolles:
+
+1. ESTRATEGIAS GENERALES diferenciadas para esta empresa según su estado actual (${empresa.estado}):
+   - Si es CONSOLIDADA: Estrategias de expansión, diversificación y liderazgo de mercado
+   - Si es EMERGENTE: Estrategias de crecimiento acelerado, posicionamiento y captación de mercado
+   - Si es ANTIGUA: Estrategias de modernización, transformación digital y renovación de marca
+
+2. ANÁLISIS ESPECÍFICO considerando:
+   - Características del sector ${empresa.tipo}
+   - Tamaño actual del equipo (${empresa.empleados} empleados)
+   - Capacidad financiera actual
+   - Oportunidades de mercado en Colombia
+
+3. PLAN DE ACCIÓN con:
+   - 5 estrategias prioritarias
+   - Timeline de implementación
+   - KPIs de medición
+   - Presupuesto estimado
+
+Por favor estructura tu respuesta de forma clara y accionable.`;
+
+                case 'products':
+                    return `${modelPrefix}
+
+ANÁLISIS DE PRODUCTOS Y SERVICIOS - ${empresa.nombre.toUpperCase()}
+
+Empresa: ${empresa.nombre}
+Sector: ${empresa.tipo}
+Estado: ${empresa.estado}
+
+SOLICITUD:
+Crea una tabla comparativa completa que incluya:
+
+PRODUCTOS/SERVICIOS ACTUALES:
+1. Lista los productos/servicios que probablemente ofrece esta empresa de ${empresa.tipo}
+2. Analiza sus características principales
+3. Identifica fortalezas y debilidades
+
+PROPUESTAS DE INNOVACIÓN:
+1. 5 nuevos productos/servicios que podrían incluir
+2. Productos digitales o con componente tecnológico
+3. Servicios complementarios que generen valor agregado
+4. Alianzas estratégicas para nuevas ofertas
+
+ANÁLISIS DE MERCADO:
+- Tendencias del sector ${empresa.tipo} en 2025
+- Necesidades no satisfechas del cliente
+- Oportunidades de diferenciación
+
+TABLA COMPARATIVA:
+| Producto/Servicio | Tipo (Actual/Propuesta) | Inversión Estimada | Potencial de Ingresos | Facilidad de Implementación | Diferenciación |
+
+Incluye recomendaciones específicas para esta empresa en estado ${empresa.estado}.`;
+
+                case 'alliances':
+                    return `${modelPrefix}
+
+ANÁLISIS DE ALIANZAS ESTRATÉGICAS - ${empresa.nombre.toUpperCase()}
+
+Empresa: ${empresa.nombre} (${empresa.tipo})
+Estado: ${empresa.estado}
+
+SOLICITUD:
+Identifica y analiza oportunidades de alianzas estratégicas:
+
+ANÁLISIS DE COMPLEMENTARIEDAD:
+1. De las 40 empresas en nuestra base de datos, identifica 5 empresas que podrían formar alianzas estratégicas con ${empresa.nombre}
+
+2. Para cada alianza propuesta, explica:
+   - ¿Cómo se complementan los negocios?
+   - ¿Qué beneficios recibiría cada empresa?
+   - ¿Qué recursos o capacidades aportaría cada una?
+   - ¿Cuáles serían los productos/servicios conjuntos?
+
+TIPOS DE ALIANZAS:
+- Alianzas comerciales (cross-selling, bundling)
+- Alianzas operativas (compartir recursos, logística)
+- Alianzas tecnológicas (digitalización conjunta)
+- Alianzas de marketing (campañas conjuntas)
+
+PLAN DE IMPLEMENTACIÓN:
+- Priorización de alianzas (corto, mediano, largo plazo)
+- Estructura de colaboración propuesta
+- Métricas de éxito para cada alianza
+- Riesgos y mitigación
+
+CASOS ESPECÍFICOS:
+Desarrolla en detalle 2 alianzas prioritarias con plan de negocio conjunto.
+
+Considera el contexto colombiano y las particularidades del sector ${empresa.tipo}.`;
+
+                default:
+                    return 'Selecciona un tipo de prompt válido.';
+            }
+        }
+
+        // Prefijos según modelo de IA
+        function getModelPrefix(model) {
+            switch(model) {
+                case 'claude':
+                    return 'PROMPT OPTIMIZADO PARA CLAUDE (Anthropic):';
+                case 'chatgpt':
+                    return 'PROMPT OPTIMIZADO PARA CHATGPT (OpenAI):';
+                case 'gemini':
+                    return 'PROMPT OPTIMIZADO PARA GEMINI (Google):';
+                case 'deepseek':
+                    return 'PROMPT OPTIMIZADO PARA DEEPSEEK:';
+                default:
+                    return 'PROMPT PERSONALIZADO:';
+            }
+        }
+
+        // Copiar prompt al portapapeles
+        function copyPrompt() {
+            const output = document.getElementById('promptOutput');
+            navigator.clipboard.writeText(output.textContent).then(() => {
+                // Feedback visual
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ ¡Copiado!';
+                btn.style.background = 'var(--warning-gradient)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = 'var(--success-gradient)';
+                }, 2000);
+            });
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCompanies();
+            
+            // Agregar animaciones suaves al scroll
+            document.querySelectorAll('.activity-card, .company-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Efectos de parallax suave
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.5;
+                document.querySelector('.bg-animation').style.transform = `translateY(${rate}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
